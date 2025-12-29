@@ -1,0 +1,232 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #cb962b, #b9c415);
+  font-family: "Poppins", sans-serif;
+}
+
+.main-layout {
+  display: flex;
+  gap: 40px;
+  padding: 40px;
+  align-items: flex-start;
+}
+
+.contact {
+  width: 35%;
+  padding: 50px;
+  border-radius: 28px;
+
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  box-shadow:
+    0 25px 50px rgba(0, 0, 0, 0.15),
+    inset 0 1px 1px rgba(255, 255, 255, 0.4);
+
+  position: relative;
+  overflow: hidden;
+}
+
+.contact::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    transparent
+  );
+  transform: rotate(25deg);
+  animation: shine 6s infinite;
+}
+
+@keyframes shine {
+  0% {
+    transform: translateX(-100%) rotate(25deg);
+  }
+  100% {
+    transform: translateX(100%) rotate(25deg);
+  }
+}
+
+.title {
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 25px;
+  color: #111;
+  position: relative;
+  z-index: 1;
+}
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+  z-index: 1;
+}
+input {
+  padding: 14px 18px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  outline: none;
+
+  background: rgba(255, 255, 255, 0.65);
+  color: #111;
+  font-size: 14px;
+
+  transition: all 0.3s ease;
+}
+
+input::placeholder {
+  color: #555;
+}
+
+input:focus {
+  background: rgba(255, 255, 255, 0.9);
+  transform: scale(1.02);
+}
+.gender {
+  display: flex;
+  gap: 20px;
+  font-size: 25px;
+  color: #111;
+  position: relative;
+  z-index: 2;
+  margin-left: 20%;
+}
+
+/* BUTTON */
+button {
+  margin-top: 15px;
+  padding: 15px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+
+  background: linear-gradient(135deg, #000, #222);
+  color: white;
+  font-size: 15px;
+  letter-spacing: 1px;
+
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+}
+
+/* ================= CARDS SECTION ================= */
+.cards-section {
+  width: 65%;
+  background: transparent;
+}
+
+/* CARD GRID */
+.card-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 25px;
+}
+
+/* CARD */
+.card {
+  padding: 30px 20px 20px;
+  border-radius: 22px;
+
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(10px);
+
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+}
+
+/* CARD HEADER */
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+/* AVATAR */
+.avatar {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-top: -10px;
+}
+
+/* ROLE */
+.role {
+  font-weight: bold;
+  opacity: 0.7;
+  margin-bottom: 10px;
+}
+
+/* GENDER BADGE */
+.gender-badge {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 14px;
+}
+
+.gender-badge.male {
+  background: #bbdefb;
+  color: #0d47a1;
+  font-size: 20px;
+}
+
+.gender-badge.female {
+  background: #f8bbd0;
+  color: #880e4f;
+  font-size: 20px;
+}
+/* CARD FOOTER */
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 18px;
+}
+
+/* DELETE BUTTON */
+.delete-btn {
+  border: none;
+  background: rgba(255, 0, 0, 0.15);
+  color: #b71c1c;
+  font-size: 18px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition: all 0.3s ease;
+}
+
+.delete-btn:hover {
+  background: rgba(255, 0, 0, 0.3);
+  transform: scale(1.15) rotate(8deg);
+}
